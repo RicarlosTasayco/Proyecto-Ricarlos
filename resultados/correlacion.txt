@@ -1,0 +1,20 @@
+RESULTADOS DE LA CORRELACION DE PEARSON
+
+	Pearson's product-moment correlation
+
+data:  datos_analisis$horas and datos_analisis$puntaje
+t = 7.8333, df = 8, p-value = 5.08e-05
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.7624850 0.9861743
+sample estimates:
+      cor 
+0.9405645 
+
+
+Registros recibidos: 11
+Registros analizados: 10
+Registro excluido: E11
+Coeficiente r: 0.940564508108133
+Valor p: 5.07977646245613e-05
+IC 95%: 0.762484975941417 - 0.986174296179758

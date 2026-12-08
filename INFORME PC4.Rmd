@@ -1,0 +1,104 @@
+---
+title: "PC 4"
+author: "Ricarlos Tasayco Velazco"
+date: "2026-12-07"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+---
+title: "INFORME PC4"
+author: "Ricarlos Tasayco Velazco"
+date: "2026-12-07"
+output: html_document
+---
+
+
+{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+
+
+
+# 1. Introducción
+
+En este informe se desarrolla un análisis estadístico de los datos registrados sobre las horas y los puntajes obtenidos por los participantes. El propósito es organizar la información, identificar sus principales características y analizar la relación entre ambas variables.
+
+# 2. Importación de datos
+
+
+{r}
+datos <- read.csv("datos/practica.csv", na.strings = "NA")
+head(datos)
+
+
+
+# 3. Revisión de los datos
+
+{r}
+str(datos)
+nrow(datos)
+names(datos)
+colSums(is.na(datos))
+
+
+# 4. Estadística descriptiva
+
+{r}
+datos_analisis <- na.omit(datos)
+
+summary(datos_analisis)
+
+mean(datos_analisis$horas)
+sd(datos_analisis$horas)
+
+mean(datos_analisis$puntaje)
+sd(datos_analisis$puntaje)
+
+
+# 5. Análisis de correlación
+
+{r}
+cor.test(datos_analisis$horas,
+         datos_analisis$puntaje,
+         method = "pearson")
+
+
+# 6. Gráfico de dispersión
+
+{r}
+plot(datos_analisis$horas,
+     datos_analisis$puntaje,
+     main = "Relación entre horas y puntaje",
+     xlab = "Horas",
+     ylab = "Puntaje",
+     pch = 19)
+
+abline(lm(puntaje ~ horas, data = datos_analisis))
+
+El gráfico de dispersión muestra una tendencia positiva entre las horas y los puntajes obtenidos. Se observa que, conforme aumentan las horas, los puntajes también tienden a incrementarse. Asimismo, la línea de tendencia confirma visualmente esta relación positiva entre ambas variables.
+
+# 7. Conclusiones
+
+Los resultados muestran una relación positiva y fuerte entre las horas de estudio y los puntajes obtenidos por los participantes. El coeficiente de correlación de Pearson fue de 0.9406, lo que indica que ambas variables tienden a aumentar conjuntamente. Además, el valor p de 0.0000508 demuestra que esta relación es estadísticamente significativa. Por lo tanto, se concluye que existe una asociación positiva entre las horas de estudio y los puntajes obtenidos.
